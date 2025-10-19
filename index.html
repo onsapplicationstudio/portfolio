@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONS Application Studio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-bar">
+                <h1 class="site-title">ONS Application Studio</h1>
+                <button class="theme-toggle" type="button" aria-label="Toggle dark or light mode">Dark Mode</button>
+            </div>
+            <nav class="tab-nav" aria-label="Section navigation">
+                <button id="portfolio-tab" class="tab-link active" data-tab="portfolio" type="button">Portfolio</button>
+                <button id="clients-tab" class="tab-link" data-tab="clients" type="button">Clients Words</button>
+                <button id="contact-tab" class="tab-link" data-tab="contact" data-mailto="hello@onsstudio.com" type="button">Contact</button>
+                <button id="about-tab" class="tab-link" data-tab="about" type="button">About</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="portfolio" class="tab-panel active" aria-labelledby="portfolio-tab">
+            <h2 class="panel-title">Highlighted Portfolio</h2>
+            <p class="panel-subtitle">A snapshot of recent application builds and product experiments.</p>
+            <div class="portfolio-grid">
+                <article class="portfolio-card">
+                    <div class="portfolio-thumb">Image 1</div>
+                    <h3>Name 1</h3>
+                    <p>Cross-platform wellness companion.</p>
+                </article>
+                <article class="portfolio-card">
+                    <div class="portfolio-thumb">Image 2</div>
+                    <h3>Title 2</h3>
+                    <p>Retail analytics dashboard for emerging brands.</p>
+                </article>
+                <article class="portfolio-card">
+                    <div class="portfolio-thumb">Image 3</div>
+                    <h3>Title 3</h3>
+                    <p>3D configurator for modular workspaces.</p>
+                </article>
+                <article class="portfolio-card">
+                    <div class="portfolio-thumb">Image 4</div>
+                    <h3>Title 4</h3>
+                    <p>Mobile-first e-commerce launchpad.</p>
+                </article>
+                <article class="portfolio-card">
+                    <div class="portfolio-thumb">Image 5</div>
+                    <h3>Title 5</h3>
+                    <p>AI-led knowledge base for internal teams.</p>
+                </article>
+                <article class="portfolio-card">
+                    <div class="portfolio-thumb">Image 6</div>
+                    <h3>Title 6</h3>
+                    <p>Event planning portal with live collaboration.</p>
+                </article>
+            </div>
+            <a class="more-link" href="#portfolio">More &raquo;</a>
+        </section>
+
+        <section id="clients" class="tab-panel" aria-labelledby="clients-tab">
+            <h2 class="panel-title">Client Messages &amp; Words</h2>
+            <p class="panel-subtitle">Stories from the teams we have had the privilege to build with.</p>
+            <article class="testimonial-card">
+                <div class="testimonial-message">
+                    “ONS translated our scattered ideas into a polished launch in under eight weeks.”
+                </div>
+                <footer class="testimonial-meta">
+                    <span class="project-name">Project: Aurora Commerce</span>
+                    <span class="client-name">Client: Lina Chen</span>
+                </footer>
+            </article>
+            <article class="testimonial-card">
+                <div class="testimonial-message">
+                    “They made a complex fintech flow feel effortless for our customers.”
+                </div>
+                <footer class="testimonial-meta">
+                    <span class="project-name">Project: Summit Ledger</span>
+                    <span class="client-name">Client: Benjamin Ortiz</span>
+                </footer>
+            </article>
+            <a class="more-link" href="#clients">More &raquo;</a>
+        </section>
+
+        <section id="contact" class="tab-panel" aria-labelledby="contact-tab">
+            <h2 class="panel-title">Contact</h2>
+            <p class="panel-subtitle">We would love to hear about your next idea.</p>
+            <div class="contact-card">
+                <p>Email us at <a href="mailto:hello@onsstudio.com">hello@onsstudio.com</a> or tap the contact tab to start a message.</p>
+                <p>Need a quick call? Reach us at <strong>(555) 018-2045</strong> between 9AM &ndash; 6PM IST.</p>
+                <a class="contact-button" href="mailto:hello@onsstudio.com">Start an Email</a>
+            </div>
+        </section>
+
+        <section id="about" class="tab-panel" aria-labelledby="about-tab">
+            <h2 class="panel-title">About ONS Application Studio</h2>
+            <p class="panel-subtitle">Designing and building digital products that feel crafted, considered, and quietly powerful.</p>
+            <div class="about-card">
+                <p>
+                    From concept validation to multi-platform launches, ONS Application Studio pairs product strategy with
+                    hands-on design and engineering. Our team specializes in low-code accelerators, native mobile build-outs,
+                    and immersive web experiences designed for longevity.
+                </p>
+                <p>
+                    We collaborate with startups and enterprise innovation teams alike, mapping ambitious goals into grounded,
+                    iterative delivery. Every partnership begins with discovery, rapid prototyping, and a plan to measure impact.
+                </p>
+                <p>
+                    Curious about how we might work together? Jump to the contact tab or explore our portfolio to see how
+                    we have helped teams ship with confidence.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <small>&copy; <span id="year"></span> ONS Application Studio. All rights reserved.</small>
+        </div>
+    </footer>
+
+    <script>
+        const tabButtons = document.querySelectorAll('.tab-link');
+        const panels = document.querySelectorAll('.tab-panel');
+        const yearOutput = document.getElementById('year');
+        const themeToggle = document.querySelector('.theme-toggle');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const storedTheme = localStorage.getItem('ons-theme');
+
+        yearOutput.textContent = new Date().getFullYear();
+
+        const applyTheme = (theme) => {
+            const useDark = theme === 'dark';
+            document.body.classList.toggle('theme-dark', useDark);
+            themeToggle.textContent = useDark ? 'Light Mode' : 'Dark Mode';
+            themeToggle.setAttribute('aria-pressed', useDark ? 'true' : 'false');
+        };
+
+        const initialTheme = storedTheme || (prefersDark ? 'dark' : 'light');
+        applyTheme(initialTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const current = document.body.classList.contains('theme-dark') ? 'dark' : 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            localStorage.setItem('ons-theme', next);
+        });
+
+        tabButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const target = button.dataset.tab;
+                const mailto = button.dataset.mailto;
+
+                if (mailto) {
+                    window.location.href = `mailto:${mailto}`;
+                }
+
+                if (!target) {
+                    return;
+                }
+
+                panels.forEach((panel) => {
+                    panel.classList.toggle('active', panel.id === target);
+                });
+
+                tabButtons.forEach((btn) => {
+                    btn.classList.toggle('active', btn === button);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
